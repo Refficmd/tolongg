@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect root to dashboard
+RewriteRule ^$ /index.php [L,QSA]
+
+# Serve real files/folders directly (CSS, JS, images, etc.)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything else through index.php
+RewriteRule ^(.*)$ /index.php [L,QSA]
